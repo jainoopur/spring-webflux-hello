@@ -1,0 +1,39 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        # Route for existing users - returns "Hello $name! Welcome back"
+        - id: existing_users
+          uri: no://op  # No operation URI since we handle response in filter
+          filters:
+            - WasteTime
+            - ExistingUser
+          predicates:
+            - Path=/hello
+            - Method=POST
+            - UserExists=true
+
+        # Route for new users - returns "Hello $name"
+        - id: new_users
+          uri: no://op  # No operation URI since we handle response in filter
+          filters:
+            - WasteTime
+            - NewUser
+          predicates:
+            - Path=/hello
+            - Method=POST
+            - UserExists=false
+
+        # Health check route
+        - id: health_check
+          uri: http://localhost:8080
+          predicates:
+            - Path=/health
+            - Method=GET
+
+        # Root route
+        - id: root
+          uri: http://localhost:8080
+          predicates:
+            - Path=/
+            - Method=GET
