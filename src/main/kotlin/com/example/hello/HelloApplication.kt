@@ -20,6 +20,6 @@ fun main(args: Array<String>) {
             logger.warn("find blocking call in ${method.className} ${method.name}")
         }
         .with(ReactorBlockHoundIntegration())
-    builder.install()
+//    builder.install()
     runApplication<HelloApplication>(*args)
 }
