@@ -19,8 +19,8 @@ class WasteTimeGatewayFilterFactory(
 
     override fun apply(config: Config?): GatewayFilter {
         return GatewayFilter { exchange, chain ->
-            val wasteTimeService = applicationContext.getBean(WasteTimeService::class.java)
-            val someStuff = wasteTimeService.getMappings()
+//            val wasteTimeService = applicationContext.getBean(WasteTimeService::class.java)
+////            val someStuff = wasteTimeService.getMappings()
             val duration = Duration.ofNanos(
                 measureNanoTime {
                     val wasteTimeService = applicationContext.getBean(WasteTimeService::class.java)

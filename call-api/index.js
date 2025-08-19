@@ -7,7 +7,6 @@ async function callApi(name) {
                 "Content-Type": "application/json",
                 "Accept": "application/json"
             },
-            signal: AbortSignal.timeout(60000)
         })
         const jsonData = await data.json()
         if(data.status !== 200) {

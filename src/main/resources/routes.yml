@@ -11,7 +11,7 @@ spring:
           predicates:
             - Path=/hello
             - Method=POST
-            - UserExists=true
+            - BlockingUserExists=true
 
         # Route for new users - returns "Hello $name"
         - id: new_users
@@ -22,7 +22,7 @@ spring:
           predicates:
             - Path=/hello
             - Method=POST
-            - UserExists=false
+            - BlockingUserExists=false
 
         # Health check route
         - id: health_check
