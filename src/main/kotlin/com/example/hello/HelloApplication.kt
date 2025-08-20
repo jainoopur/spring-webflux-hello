@@ -15,11 +15,11 @@ class HelloApplication
 
 fun main(args: Array<String>) {
     val logger = LoggerFactory.getLogger(HelloApplication::class.java)
-    val builder = BlockHound.builder()
-        .blockingMethodCallback { method ->
-            logger.warn("find blocking call in ${method.className} ${method.name}")
-        }
-        .with(ReactorBlockHoundIntegration())
-    builder.install()
+//    val builder = BlockHound.builder()
+//        .blockingMethodCallback { method ->
+//            logger.warn("find blocking call in ${method.className} ${method.name}")
+//        }
+//        .with(ReactorBlockHoundIntegration())
+//    builder.install()
     runApplication<HelloApplication>(*args)
 }
